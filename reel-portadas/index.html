@@ -303,7 +303,7 @@
     <section class="grupo">
       <h2 class="grupo-titulo"><label for="texto">Texto</label></h2>
       <textarea id="texto" spellcheck="true"></textarea>
-      <p class="ayuda"><b>Enter</b> para cortar el renglón. Poné <b>*palabras*</b> entre asteriscos para resaltarlas.</p>
+      <p class="ayuda"><b>Enter</b> para cortar el renglón. Poné <b>*palabras*</b> entre asteriscos para resaltarlas. Para escribir un asterisco, poné <b>**</b>.</p>
     </section>
 
     <section class="grupo">
@@ -485,8 +485,13 @@
     return texto.split('\n').map((renglon) => {
       const palabras = [];
       let palabra = [];
-      for (const ch of renglon) {
-        if (ch === '*') {
+      const chars = [...renglon];
+      for (let i = 0; i < chars.length; i++) {
+        let ch = chars[i];
+        // "**" escribe un asterisco literal
+        const literal = ch === '*' && chars[i + 1] === '*';
+        if (literal) i++;
+        if (ch === '*' && !literal) {
           acento = !acento;
         } else if (/\s/.test(ch)) {
           if (palabra.length) palabras.push(palabra);
